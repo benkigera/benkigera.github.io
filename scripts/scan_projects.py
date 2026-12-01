@@ -138,10 +138,14 @@ def update_focus_rail_metrics():
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as res:
             s = json.loads(res.read().decode("utf-8"))
         usd = lambda v: f"${float(v):,.2f}"
+        # Live since Nov 2026; count only finished months, so Dec 2026 reads "1 month", Jan 2027 "2 months".
+        now = datetime.now(timezone.utc)
+        n = max(1, (now.year - 2026) * 12 + now.month - 11)
+        age = f"{n} month" + ("s" if n > 1 else "")
         metrics = [
-            {"label": "Total installs", "value": f"{int(s['installs']):,}", "note": "Google Play, all time"},
-            {"label": "Ad revenue", "value": usd(s["adRevenue"]), "note": "AdMob, all time"},
-            {"label": "Coin purchases", "value": usd(s["purchaseRevenue"]), "note": "in-app, all time"},
+            {"label": "Total installs", "value": f"{int(s['installs']):,}", "note": f"Google Play, {age}"},
+            {"label": "Ad revenue", "value": usd(s["adRevenue"]), "note": f"AdMob, {age}"},
+            {"label": "Coin purchases", "value": usd(s["purchaseRevenue"]), "note": f"in-app, {age}"},
             {"label": "Total earned", "value": usd(s["totalRevenue"]), "note": f"ads + coins, updated {s['updated']}"},
         ]
     except Exception as err:  # keep yesterday's numbers rather than break the scan
