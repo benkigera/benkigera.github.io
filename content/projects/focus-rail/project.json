@@ -52,5 +52,7 @@
     "problem": "I wanted a short game that people can play in place of short-video apps. The game must ask the player for focus.",
     "built": "Focus Rail is a railway puzzle game for Android. The player changes switches so each train goes to the correct station. The game has twelve lines, and each line is harder than the last. It earns money from AdMob ads and in-app purchases.",
     "result": "Focus Rail went live on Google Play in October 2026. I do all the marketing myself. The numbers above are totals since launch and update every day on their own."
-  }
+  },
+  "imageDark": "cover-dark.webp",
+  "thumbDark": "thumb-dark.webp"
 }

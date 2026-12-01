@@ -740,3 +740,8 @@ table.db-table.results-table { width: 100%; min-width: 0; }
 .cs-h { font-size: 1.15em; font-weight: 600; margin: 1.2em 0 2px; }
 .m-note { color: var(--text-2); font-size: 13px; }
 .m-source { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+
+/* Light/dark pictures for projects that have both (see themedImg in projects.js). */
+.dark-only { display: none !important; }
+:root[data-theme="dark"] .dark-only { display: block !important; }
+:root[data-theme="dark"] .light-only { display: none !important; }

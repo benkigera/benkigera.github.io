@@ -58,6 +58,8 @@
                         slug: p.slug || folder,
                         image: resolve(folder, p.image),
                         thumb: resolve(folder, p.thumb),
+                        imageDark: resolve(folder, p.imageDark),
+                        thumbDark: resolve(folder, p.thumbDark),
                         favicon: resolve(folder, p.favicon)
                     });
                 })),
@@ -189,9 +191,15 @@
         return esc(p.icon || "📄");
     }
 
+    // A project with a dark-mode picture gets both; CSS shows the one that matches the theme toggle.
+    function themedImg(src, dark, alt, attrs) {
+        const img = (s, c) => '<img' + c + ' src="' + esc(s) + '" alt="' + esc(alt) + '"' + attrs + ">";
+        return dark ? img(src, ' class="light-only"') + img(dark, ' class="dark-only"') : img(src, "");
+    }
+
     function coverHTML(p, cls) {
         const src = p.thumb || p.image;
-        if (src) return '<div class="' + cls + '"><img src="' + esc(src) + '" alt="' + esc(p.imageAlt || p.name) + '" loading="lazy" decoding="async" width="640" height="400"></div>';
+        if (src) return '<div class="' + cls + '">' + themedImg(src, p.thumbDark, p.imageAlt || p.name, ' loading="lazy" decoding="async" width="640" height="400"') + "</div>";
         return '<div class="' + cls + ' empty" aria-hidden="true">' + esc(p.icon || "📄") + "</div>";
     }
 
@@ -264,7 +272,7 @@
         const p = projects.find((x) => x.slug === slug);
         if (!p) return;
 
-        document.getElementById("peek-cover").innerHTML = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.name) + '" decoding="async">' : "";
+        document.getElementById("peek-cover").innerHTML = p.image ? themedImg(p.image, p.imageDark, p.imageAlt || p.name, ' decoding="async"') : "";
         document.getElementById("peek-cover").style.display = p.image ? "" : "none";
         document.getElementById("peek-icon").innerHTML = iconHTML(p, 64);
         document.getElementById("peek-title").textContent = p.name;
