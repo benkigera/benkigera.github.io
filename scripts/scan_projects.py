@@ -141,7 +141,7 @@ def update_focus_rail_metrics():
         metrics = [
             {"label": "Total installs", "value": f"{int(s['installs']):,}", "note": "Google Play, all time"},
             {"label": "Ad revenue", "value": usd(s["adRevenue"]), "note": "AdMob, all time"},
-            {"label": "Coin purchases", "value": usd(s["purchaseRevenue"]), "note": "in-app, before Google's fee"},
+            {"label": "Coin purchases", "value": usd(s["purchaseRevenue"]), "note": "in-app, all time"},
             {"label": "Total earned", "value": usd(s["totalRevenue"]), "note": f"ads + coins, updated {s['updated']}"},
         ]
     except Exception as err:  # keep yesterday's numbers rather than break the scan
