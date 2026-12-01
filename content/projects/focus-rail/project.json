@@ -21,7 +21,7 @@
   ],
   "order": 0,
   "group": "Now building",
-  "screenshot": true,
+  "screenshot": false,
   "imageAlt": "Screenshot of Focus Rail website",
   "thumb": "thumb.webp",
   "favicon": "favicon.webp",
