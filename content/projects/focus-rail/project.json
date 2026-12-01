@@ -28,12 +28,12 @@
   "metrics": [
     {
       "label": "Total installs",
-      "value": "106",
+      "value": "108",
       "note": "Google Play, 1 month"
     },
     {
       "label": "Ad revenue",
-      "value": "$5.48",
+      "value": "$5.49",
       "note": "AdMob, 1 month"
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "label": "Total earned",
-      "value": "$9.24",
+      "value": "$9.26",
       "note": "ads + coins, updated 2026-12-01"
     }
   ],
