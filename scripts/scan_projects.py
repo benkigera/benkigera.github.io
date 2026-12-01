@@ -129,7 +129,33 @@ def discover_repos(known_slugs, known_repos):
     return found
 
 
+def update_focus_rail_metrics():
+    """Write Focus Rail's all-time totals (from its analytics sheet's web app) into its project.json."""
+    url = os.environ.get("FOCUS_RAIL_STATS_URL")
+    if not url:
+        return
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as res:
+            s = json.loads(res.read().decode("utf-8"))
+        usd = lambda v: f"${float(v):,.2f}"
+        metrics = [
+            {"label": "Total installs", "value": f"{int(s['installs']):,}", "note": "Google Play, all time"},
+            {"label": "Ad revenue", "value": usd(s["adRevenue"]), "note": "AdMob, all time"},
+            {"label": "Coin purchases", "value": usd(s["purchaseRevenue"]), "note": "in-app, before Google's fee"},
+            {"label": "Total earned", "value": usd(s["totalRevenue"]), "note": f"ads + coins, updated {s['updated']}"},
+        ]
+    except Exception as err:  # keep yesterday's numbers rather than break the scan
+        print(f"Focus Rail metrics skipped: {err}", file=sys.stderr)
+        return
+    path = PROJECTS / "focus-rail" / "project.json"
+    project = load_json(path)
+    project["metrics"] = metrics
+    write_json(path, project)
+    print("focus-rail metrics:", ", ".join(m["value"] for m in metrics))
+
+
 def main():
+    update_focus_rail_metrics()
     manifest = load_json(PROJECTS / "index.json", {"projects": []})
     folders = manifest.get("projects", [])
 

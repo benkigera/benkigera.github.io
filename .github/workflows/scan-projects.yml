@@ -42,6 +42,7 @@ jobs:
       - name: Scan project links and GitHub repos
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FOCUS_RAIL_STATS_URL: ${{ secrets.FOCUS_RAIL_STATS_URL }}
         run: python3 scripts/scan_projects.py
 
       - name: Install browser
