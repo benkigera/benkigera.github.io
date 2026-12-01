@@ -27,19 +27,24 @@
   "favicon": "favicon.webp",
   "metrics": [
     {
-      "label": "Active users, first week",
-      "value": "50",
-      "note": "I do the marketing myself"
+      "label": "Total installs",
+      "value": "106",
+      "note": "Google Play, all time"
     },
     {
-      "label": "Ad requests, last 7 days",
-      "value": "228",
-      "note": "84% match rate"
+      "label": "Ad revenue",
+      "value": "$5.48",
+      "note": "AdMob, all time"
     },
     {
-      "label": "AdMob earnings",
-      "value": "€0.15",
-      "note": "first month"
+      "label": "Coin purchases",
+      "value": "$3.77",
+      "note": "in-app, before Google's fee"
+    },
+    {
+      "label": "Total earned",
+      "value": "$9.24",
+      "note": "ads + coins, updated 2026-12-01"
     }
   ],
   "metricsSource": "Google Play Console and Google Analytics for Firebase (AdMob revenue), updated daily",
