@@ -28,12 +28,12 @@
   "metrics": [
     {
       "label": "Total installs",
-      "value": "125",
+      "value": "130",
       "note": "Google Play, 1 month"
     },
     {
       "label": "Ad revenue",
-      "value": "$6.45",
+      "value": "$6.48",
       "note": "AdMob, 1 month"
     },
     {
@@ -43,8 +43,8 @@
     },
     {
       "label": "Total earned",
-      "value": "$-22.62",
-      "note": "ads + coins, updated 2026-12-22"
+      "value": "$-22.60",
+      "note": "ads + coins, updated 2026-12-23"
     }
   ],
   "metricsSource": "Google Play Console and Google Analytics for Firebase (AdMob revenue), updated daily",
