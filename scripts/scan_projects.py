@@ -129,6 +129,29 @@ def discover_repos(known_slugs, known_repos):
     return found
 
 
+# GA4's all-time coin revenue is wrong by two known orders. Checked against the Play Console order report, 2026-12-25.
+FOCUS_RAIL_COIN_FIXES = (
+    33.742023,  # 2026-12-20: refund of Ben's own "Remove ads" test purchase; the sale was never counted
+    1.99,       # 2026-11-05: real 1,200-coin order from the US that GA4 missed (price before tax)
+)
+
+
+def focus_rail_metrics(s, project):
+    """Build the four all-time metrics from the stats feed `s` and the current project.json."""
+    usd = lambda v: f"${v:,.2f}"
+    ads = float(s["adRevenue"])
+    coins = float(s["purchaseRevenue"]) + sum(FOCUS_RAIL_COIN_FIXES)
+    # The feed's install report is about 4 days late, so never go below the number already shown.
+    shown = next((m["value"] for m in project.get("metrics", []) if m["label"] == "Total installs"), "0")
+    installs = max(int(s["installs"]), int(shown.replace(",", "")))
+    return [
+        {"label": "Total installs", "value": f"{installs:,}", "note": "Google Play, all time"},
+        {"label": "Ad revenue", "value": usd(ads), "note": "AdMob, all time"},
+        {"label": "Coin purchases", "value": usd(coins), "note": "in-app, all time"},
+        {"label": "Total earned", "value": usd(ads + coins), "note": f"ads + coins, updated {s['updated']}"},
+    ]
+
+
 def update_focus_rail_metrics():
     """Write Focus Rail's all-time totals (from its analytics sheet's web app) into its project.json."""
     url = os.environ.get("FOCUS_RAIL_STATS_URL")
@@ -137,22 +160,12 @@ def update_focus_rail_metrics():
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as res:
             s = json.loads(res.read().decode("utf-8"))
-        usd = lambda v: f"${float(v):,.2f}"
-        # Live since Nov 2026; count only finished months, so Dec 2026 reads "1 month", Jan 2027 "2 months".
-        now = datetime.now(timezone.utc)
-        n = max(1, (now.year - 2026) * 12 + now.month - 11)
-        age = f"{n} month" + ("s" if n > 1 else "")
-        metrics = [
-            {"label": "Total installs", "value": f"{int(s['installs']):,}", "note": f"Google Play, {age}"},
-            {"label": "Ad revenue", "value": usd(s["adRevenue"]), "note": f"AdMob, {age}"},
-            {"label": "Coin purchases", "value": usd(s["purchaseRevenue"]), "note": f"in-app, {age}"},
-            {"label": "Total earned", "value": usd(s["totalRevenue"]), "note": f"ads + coins, updated {s['updated']}"},
-        ]
+        path = PROJECTS / "focus-rail" / "project.json"
+        project = load_json(path)
+        metrics = focus_rail_metrics(s, project)
     except Exception as err:  # keep yesterday's numbers rather than break the scan
         print(f"Focus Rail metrics skipped: {err}", file=sys.stderr)
         return
-    path = PROJECTS / "focus-rail" / "project.json"
-    project = load_json(path)
     project["metrics"] = metrics
     write_json(path, project)
     print("focus-rail metrics:", ", ".join(m["value"] for m in metrics))

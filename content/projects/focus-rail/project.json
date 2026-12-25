@@ -22,29 +22,29 @@
   "order": 0,
   "group": "Now building",
   "screenshot": false,
-  "imageAlt": "Screenshot of Focus Rail website",
+  "imageAlt": "Focus Rail screenshots from its Google Play listing",
   "thumb": "thumb.webp",
   "favicon": "favicon.webp",
   "metrics": [
     {
       "label": "Total installs",
-      "value": "148",
-      "note": "Google Play, 1 month"
+      "value": "240",
+      "note": "Google Play, all time"
     },
     {
       "label": "Ad revenue",
-      "value": "$6.56",
-      "note": "AdMob, 1 month"
+      "value": "$6.59",
+      "note": "AdMob, all time"
     },
     {
       "label": "Coin purchases",
-      "value": "$-29.07",
-      "note": "in-app, 1 month"
+      "value": "$6.66",
+      "note": "in-app, all time"
     },
     {
       "label": "Total earned",
-      "value": "$-22.51",
-      "note": "ads + coins, updated 2026-12-24"
+      "value": "$13.25",
+      "note": "ads + coins, updated 2026-12-25"
     }
   ],
   "metricsSource": "Google Play Console and Google Analytics for Firebase (AdMob revenue), updated daily",
