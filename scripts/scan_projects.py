@@ -136,16 +136,20 @@ FOCUS_RAIL_COIN_FIXES = (
 )
 
 
+# Installs that GA4 does not count: Play Console 456 - GA4 first opens 348, both at the end of 2026-12-26.
+FOCUS_RAIL_INSTALL_GAP = 108
+
+
 def focus_rail_metrics(s, project):
     """Build the four all-time metrics from the stats feed `s` and the current project.json."""
     usd = lambda v: f"${v:,.2f}"
     ads = float(s["adRevenue"])
     coins = float(s["purchaseRevenue"]) + sum(FOCUS_RAIL_COIN_FIXES)
     # The feed's install report is about 4 days late, so never go below the number already shown.
-    # A daily Claude task sets the shown number: 456 (Play Console, 2026-12-26) + later daily installs
-    # from the sheet's PlayInstalls tab + GA4 newUsers for the days that report does not have yet.
+    # GA4 first opens (newUsers) are nearly live, so add the known gap to them and show the highest number.
     shown = next((m["value"] for m in project.get("metrics", []) if m["label"] == "Total installs"), "0")
-    installs = max(int(s["installs"]), int(shown.replace(",", "")))
+    live = int(s["newUsers"]) + FOCUS_RAIL_INSTALL_GAP if s.get("newUsers") not in (None, "") else 0
+    installs = max(int(s["installs"]), int(shown.replace(",", "")), live)
     return [
         {"label": "Total installs", "value": f"{installs:,}", "note": "Google Play + GA4, estimate"},
         {"label": "Ad revenue", "value": usd(ads), "note": "AdMob, all time"},
@@ -163,6 +167,7 @@ def update_focus_rail_metrics():
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as res:
             s = json.loads(res.read().decode("utf-8"))
         path = PROJECTS / "focus-rail" / "project.json"
+        print("focus-rail feed fields:", ", ".join(sorted(s)))
         project = load_json(path)
         metrics = focus_rail_metrics(s, project)
     except Exception as err:  # keep yesterday's numbers rather than break the scan

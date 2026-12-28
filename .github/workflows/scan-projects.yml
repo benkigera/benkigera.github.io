@@ -5,7 +5,9 @@ name: Scan projects
 # site shows the current state.
 on:
   schedule:
-    - cron: "17 3 * * *"   # every day at 06:17 Nairobi time
+    # Every 6 hours, about 20 minutes after the Focus Rail analytics sheet updates.
+    - cron: "53 3 * * *"            # 06:53 Nairobi time; on Mondays this run also retakes screenshots
+    - cron: "53 9,15,21 * * *"      # 12:53, 18:53 and 00:53 Nairobi time
   workflow_dispatch:
     inputs:
       refresh:
@@ -53,7 +55,7 @@ jobs:
       - name: Take website screenshots
         run: |
           # Retake all screenshots on Mondays or when asked; otherwise only new ones.
-          if [ "${{ inputs.refresh }}" = "true" ] || [ "$(date -u +%u)" = "1" -a "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ inputs.refresh }}" = "true" ] || [ "$(date -u +%u)" = "1" -a "${{ github.event.schedule }}" = "53 3 * * *" ]; then
             python3 scripts/capture_screenshots.py --refresh
           else
             python3 scripts/capture_screenshots.py
@@ -61,7 +63,7 @@ jobs:
 
       - name: Fetch site favicons
         run: |
-          if [ "${{ inputs.refresh }}" = "true" ] || [ "$(date -u +%u)" = "1" -a "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ inputs.refresh }}" = "true" ] || [ "$(date -u +%u)" = "1" -a "${{ github.event.schedule }}" = "53 3 * * *" ]; then
             python3 scripts/fetch_favicons.py --refresh
           else
             python3 scripts/fetch_favicons.py
