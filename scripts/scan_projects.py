@@ -142,10 +142,12 @@ def focus_rail_metrics(s, project):
     ads = float(s["adRevenue"])
     coins = float(s["purchaseRevenue"]) + sum(FOCUS_RAIL_COIN_FIXES)
     # The feed's install report is about 4 days late, so never go below the number already shown.
+    # A daily Claude task sets the shown number: 456 (Play Console, 2026-12-26) + later daily installs
+    # from the sheet's PlayInstalls tab + GA4 newUsers for the days that report does not have yet.
     shown = next((m["value"] for m in project.get("metrics", []) if m["label"] == "Total installs"), "0")
     installs = max(int(s["installs"]), int(shown.replace(",", "")))
     return [
-        {"label": "Total installs", "value": f"{installs:,}", "note": "Google Play, all time"},
+        {"label": "Total installs", "value": f"{installs:,}", "note": "Google Play + GA4, estimate"},
         {"label": "Ad revenue", "value": usd(ads), "note": "AdMob, all time"},
         {"label": "Coin purchases", "value": usd(coins), "note": "in-app, all time"},
         {"label": "Total earned", "value": usd(ads + coins), "note": f"ads + coins, updated {s['updated']}"},

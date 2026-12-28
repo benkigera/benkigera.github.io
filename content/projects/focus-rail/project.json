@@ -28,8 +28,8 @@
   "metrics": [
     {
       "label": "Total installs",
-      "value": "240",
-      "note": "Google Play, all time"
+      "value": "501",
+      "note": "Google Play + GA4, estimate"
     },
     {
       "label": "Ad revenue",
