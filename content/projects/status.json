@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T02:17:55+00:00",
+  "checked": "2027-01-02T10:56:27+00:00",
   "projects": {
     "focus-rail": {
       "url": "https://play.google.com/store/apps/details?id=com.focusrail.game",
@@ -58,7 +58,7 @@
     },
     "aquilatrac-fleet": {
       "url": "https://aquilatrac.co.ke/",
-      "code": "URLError",
+      "code": 404,
       "ok": false
     },
     "taifa-1-satellite-qa": {
